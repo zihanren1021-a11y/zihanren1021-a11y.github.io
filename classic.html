@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="任子涵的个人作品集，展示数据分析、产品分析、商业洞察与项目经历。" name="description"/>
+<title>任子涵｜产品与数据分析作品集</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --navy: #0c1930;
+      --blue: #142a4a;
+      --accent: #8fbbe9;
+      --text: #22334c;
+      --muted: #61738b;
+      --serif: "Noto Serif SC", "Songti SC", serif;
+      --sans: "Noto Sans SC", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.8;
+      background: #f7f9fc;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 7%;
+      background: rgba(9, 22, 42, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: 2px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #d5e2f4;
+      font-size: 13px;
+      transition: color .25s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .resume-link {
+      border: 1px solid rgba(173, 207, 244, .55);
+      padding: 7px 17px;
+      border-radius: 30px;
+    }
+
+    /* 第一页 */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 120px 24px 80px;
+      background:
+        radial-gradient(ellipse at 20% 25%, rgba(51,112,179,.3), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(48,97,163,.3), transparent 40%),
+        linear-gradient(135deg, #091529 0%, #122b4b 55%, #0c1b32 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(169,207,249,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(169,207,249,.055) 1px, transparent 1px);
+      background-size: 65px 65px;
+      mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border: 1px solid rgba(154,194,238,.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orb-one {
+      width: 520px;
+      height: 520px;
+      top: 8%;
+      right: -190px;
+    }
+
+    .orb-two {
+      width: 340px;
+      height: 340px;
+      bottom: -180px;
+      left: -80px;
+    }
+
+    .orb-three {
+      width: 170px;
+      height: 170px;
+      top: 18%;
+      left: 10%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hello {
+      font-family: var(--serif);
+      font-size: 21px;
+      letter-spacing: 5px;
+      color: #b9d2ee;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(48px, 7vw, 92px);
+      font-weight: 600;
+      letter-spacing: 5px;
+      line-height: 1.4;
+      margin: 0 0 28px;
+    }
+
+    .hero-education {
+      font-family: var(--serif);
+      font-size: clamp(13px, 1.4vw, 17px);
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #d3e1f3;
+      margin: 8px 0;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 46px;
+      padding: 13px 32px;
+      border: 1px solid rgba(205,228,255,.7);
+      border-radius: 40px;
+      color: white;
+      font-size: 14px;
+      letter-spacing: 2px;
+      transition: all .3s ease;
+    }
+
+    .hero-button:hover {
+      background: white;
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #a9c4e4;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    /* 通用页面 */
+    .section {
+      padding: 115px 8%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      color: #6a8ab3;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(32px, 4vw, 48px);
+      margin: 0 0 28px;
+      line-height: 1.4;
+    }
+
+    /* 第二页 */
+    .about {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .about-text {
+      max-width: 850px;
+      color: #51647e;
+      font-size: 16px;
+      line-height: 2.2;
+    }
+
+    .about-text strong {
+      color: #1b385e;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .tag {
+      background: #eaf1fa;
+      color: #365c88;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    /* 第三页 */
+    .projects {
+      background: #edf3fa;
+      min-height: 85vh;
+    }
+
+    .project-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 36px 40px;
+      margin-top: 34px;
+      background: white;
+      border: 1px solid #dce7f3;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(20,48,88,.045);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #a8c6e9;
+      box-shadow: 0 18px 45px rgba(20,48,88,.12);
+    }
+
+    .project-category {
+      font-size: 12px;
+      color: #6687b0;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      margin: 0 0 12px;
+      color: #1c3556;
+    }
+
+    .project-card p {
+      color: #61738b;
+      font-size: 14px;
+      max-width: 680px;
+      margin: 0;
+    }
+
+    .project-tools {
+      font-size: 12px;
+      color: #6284ab;
+      margin-top: 18px;
+    }
+
+    .project-arrow {
+      font-size: 30px;
+      color: #4778b4;
+      flex-shrink: 0;
+      transition: transform .3s;
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translate(5px, -5px);
+    }
+
+    /* 更多关于我 */
+    .more {
+      background: white;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 26px;
+      margin-top: 40px;
+    }
+
+    .info-card {
+      background: #f5f8fc;
+      border: 1px solid #e3ebf5;
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .info-card h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: #24486f;
+      margin: 0 0 16px;
+    } 
+    .info-card h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: #24486f;
+      margin: 0 0 16px;
+      text-align: left;
+    }
+
+    .info-card p {
+      color: #5d7087;
+      font-size: 14px;
+      margin: 8px 0;
+      text-align: center;
+    }
+
+
+    .resume-section {
+      text-align: center;
+      padding: 85px 24px;
+      background: #10233e;
+      color: white;
+    }
+
+    .resume-section h2 {
+      font-family: var(--serif);
+      font-size: 32px;
+      margin: 0 0 15px;
+    }
+
+    .resume-section p {
+      color: #bed0e7;
+      font-size: 14px;
+    }
+
+    .resume-button {
+      display: inline-block;
+      margin-top: 22px;
+      border: 1px solid #a8c6e8;
+      border-radius: 30px;
+      padding: 12px 32px;
+      transition: all .3s;
+    }
+
+    .resume-button:hover {
+      background: white;
+      color: #10233e;
+    }
+
+    footer {
+      text-align: center;
+      background: #0a182b;
+      color: #91a7c2;
+      font-size: 12px;
+      padding: 25px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 15px 5%;
+        gap: 10px;
+      }
+
+      .logo {
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .resume-link {
+        padding: 5px 9px;
+      }
+
+      .hero h1 {
+        letter-spacing: 2px;
+      }
+
+      .hero-education {
+        line-height: 2;
+      }
+
+      .section {
+        padding: 85px 6%;
+      }
+
+      .project-card {
+        padding: 25px;
+      }
+
+      .project-card h3 {
+        font-size: 20px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-content {
+        animation: none;
+      }
+    }
+  .project-card{display:block;position:relative;text-align:left}.project-card h3 a{color:inherit}.project-card h3 a:after{content:"";position:absolute;inset:0}.project-category,.section-label{letter-spacing:1px}.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}.links a{color:#264dba;font-weight:600;position:relative}.links a:hover{text-decoration:underline}.info-card{text-align:left}.project-card .project-tools{color:#3757a3}.project-card h3{font-size:clamp(21px,2vw,28px)}@media(max-width:540px){.project-card{padding:22px}.project-category{letter-spacing:0}.links{gap:10px;font-size:14px}}.hello-z{background:none;border:none;display:block;width:120px;padding:0;cursor:pointer;border-radius:50%;flex:none;transition:transform .2s}
+.hello-z svg{width:100%;display:block;overflow:visible}
+.hello-z:hover{transform:translateY(-2px)}
+.hello-z:focus-visible{outline:2px solid #267761}
+.hello-z .waving{transform-origin:99px 104px;animation:wave-z 4.8s ease-in-out infinite}
+.hello-z .nod{transform-origin:67px 64px;animation:nod-z 4.8s ease-in-out infinite}
+@keyframes wave-z{0%,36%,100%{transform:rotate(0)}6%,18%,30%{transform:rotate(14deg)}12%,24%{transform:rotate(-10deg)}}
+@keyframes nod-z{0%,36%,100%{transform:rotate(0)}16%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.hello-z .waving,.hello-z .nod{animation:none}.hello-z{transition:none}}
+#contact .hello-z{margin:0 auto 22px}.about-text p{margin:10px auto}.review{margin:12px auto;text-align:left;padding-left:1.4em;line-height:1.9}.review li+li{margin-top:14px}#contact{text-align:center;padding:46px 16px}#contact a{display:inline-block;color:#284e76;margin:12px} </style>
+<script>function readScene(){let v='forest';try{v=localStorage.getItem('zihan-scene')||v}catch{}return ['forest','ocean','desert'].includes(v)?v:'forest'}document.documentElement.dataset.scene=readScene()</script><style>:root{--page:#f6f6ec;--paper:#fffef7;--ink:#274b40;--body:#394e44;--soft:#4e685a;--tint:#e5edda;--line:#d5dfcf;--accent:#37634e;--sun:#eeb26d;--haze:#c6d9be;--hill:#91b79c;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+:root[data-scene=desert]{--page:#fcf3e6;--paper:#fffbf3;--ink:#65442f;--body:#583f30;--soft:#77563d;--tint:#f6e4c9;--line:#ead9bf;--accent:#8c512e;--sun:#ec965d;--haze:#efd1a9;--hill:#dba474}
+:root[data-scene=ocean]{--page:#edf6f7;--paper:#fbffff;--ink:#284f61;--body:#354f5c;--soft:#416474;--tint:#dbeef0;--line:#cbdee3;--accent:#31637a;--sun:#f3b878;--haze:#b4d9dd;--hill:#72adb9}
+
+body,.section,.more,.resume-section,footer{background:var(--page);color:var(--ink)}
+.navbar,.hero,.hero:before{background:var(--tint);color:var(--ink)}.orb{display:none}
+.hero h1,.hero .hello,.hero .hero-education,.navbar a,.section-title,.about-text strong,.info-card h3,.project-card h3,.links a,#contact a,.section-label,.project-category,.project-card .project-tools{color:var(--ink)}
+.hero-button,.resume-button,.navbar .resume-link,.hero-button:hover,.resume-button:hover{color:var(--paper);background:var(--accent);border-color:var(--accent)}
+.project-card,.info-card{background:var(--paper);border-color:var(--line)}.project-card p,.info-card p,.about-text,.resume-section p,.projects p,footer{color:var(--body)!important}
+.tag{background:var(--tint);color:var(--ink);border-color:var(--line)}.project-card:hover{border-color:var(--hill)}
+
+.about-resume{margin-top:28px;text-align:center}
+.intern-info p strong{font-weight:500}
+.intern-info p{font-weight:400;line-height:1.8}
+.intern-info h3{font-weight:650}
+#contact a{font-weight:400}
+</style></head>
+<body>
+<!-- 顶部导航 -->
+<nav class="navbar">
+<a class="logo" href="index.html">← 返回小岛</a>
+<div class="nav-links">
+<a href="#about">关于我</a>
+<a href="#projects">项目</a>
+<a href="#more">更多</a>
+</div>
+</nav>
+<!-- 第一页：欢迎 -->
+<section class="hero" id="home">
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<div class="orb orb-three"></div>
+<div class="hero-content">
+<div class="hello">你好，</div>
+<h1>我是任子涵。</h1>
+<p class="hero-education">香港中文大学 · 信息工程硕士在读</p>
+<p class="hero-education">华盛顿大学西雅图分校 · 应用数学本科</p>
+<!-- 点击跳转到第二页 -->
+<a class="hero-button" href="#about">
+        探索我的作品 ↓
+      </a>
+</div>
+
+</section>
+<!-- 第二页：关于我 -->
+<section class="section about" id="about">
+<div class="container">
+<div class="section-label">01　个人介绍</div>
+<h2 class="section-title">关于我</h2>
+<div class="about-text"><p><strong>教育背景</strong></p><ul><li><strong>香港中文大学</strong><br>信息工程硕士（在读） · 2026.09–2027.11</li><li><strong>华盛顿大学西雅图分校</strong><br>应用数学本科 · 2023.09–2026.06<br>GPA 3.96 / 4.0 · 连续三年校长荣誉名单<br>核心课程：概率统计、统计建模、机器学习、时间序列</li></ul>
+<p><strong>兴趣方向</strong></p><p>我对 AI 产品、产品运营和数据分析感兴趣，尤其想了解用户为什么愿意试用一个新功能，又为什么会留下来。</p><p><strong>个人评价</strong></p><ul class="review"><li><strong>综合素质：</strong>具备较强的逻辑思维、数据敏感度及团队协作能力，能够围绕业务问题开展分析，挖掘数据价值并输出可落地的解决方案；具备良好的项目策划、组织协调与跨团队沟通能力，能够推动项目高效落地。</li><li><strong>专业背景：</strong>熟练使用数据分析工具开展数据分析，统计建模及数据可视化，具有丰富的实践经验，熟悉数据清洗，用户行为分析，机器学习建模，自动化报表设计及分析报告撰写，能够结合业务需求提供数据驱动的决策支持。</li></ul></div><div class="tags">
+<span class="tag">数据分析</span>
+<span class="tag">产品分析</span>
+<span class="tag">商业洞察</span>
+<span class="tag">用户行为分析</span>
+</div>
+<div class="about-resume"><a class="resume-button" href="resume.pdf" rel="noopener noreferrer" target="_blank">查看个人简历（PDF）</a></div>
+</div>
+</section>
+<!-- 第三页：项目 -->
+<section class="section projects" id="projects">
+<div class="container">
+<div class="section-label">02　项目经历</div>
+<h2 class="section-title">精选项目</h2>
+<p style="color:#61738b; max-width:720px;">从电商转化、营销投放到求职产品，我关注用户在哪里遇到困难，以及怎样验证改进是否有效。</p>
+<!-- 整张卡片均可点击 -->
+<article class="project-card"><div><div class="project-category">1.0：2024 年 2–3 月｜2.0：2026 年 12 月 · 产品经理 / AI 产品</div><h3><a href="careerme.html">CareerMe｜多语言求职与简历助手</a></h3><p>17 份问卷与 3 次访谈明确用户痛点；Figma 移动端原型迭代后，2.0 实现简历与岗位匹配及修改建议。576 对合成样本排序评估，NDCG@5 = 0.8963。</p><div class="project-tools">用户研究 · 移动端原型 · 岗位匹配 · 简历优化</div><div class="links"><a href="careerme.html">查看项目 →</a><a href="careerme-demo/" rel="noopener" target="_blank">在线体验 ↗</a><a href="careerme.html#video">观看演示 ▷</a></div></div></article>
+<article class="project-card"><div><div class="project-category">2025 年 12 月至 2026 年 1 月 · 增长 / 产品分析 / 市场</div><h3><a href="uplift.html">营销邮件增量效果评估与精准投放</a></h3><p>基于 64,000 名客户的随机实验，男装、女装邮件访问率分别提升 7.66、4.52 个百分点；比较随机森林、双模型法与因果森林，提出保留对照、小规模验证再扩量的策略。</p><div class="project-tools">随机对照实验 · 因果推断 · 增量建模 · 投放策略</div><div class="links"><a href="uplift.html">查看项目 →</a></div></div></article>
+<article class="project-card"><div><div class="project-category">2025 年 8 月 · 产品分析 / 产品运营</div><h3><a href="ecommerce.html">电商用户转化漏斗分析</a></h3><p>MySQL 与 Tableau 分析 10,000 次购物会话，整体购买转化率 11.15%，结算完成率 31.18%；社交媒体渠道转化最高，东、南部地区相差 2.75 个百分点。提出结算流程 A/B 测试方案。</p><div class="project-tools">数据清洗 · 转化漏斗 · 渠道分析 · 数据可视化</div><div class="links"><a href="ecommerce.html">查看项目 →</a></div></div></article>
+</div>
+</section>
+<!-- 第四部分：更多关于我 -->
+<section class="section more" id="more">
+<div class="container">
+<div class="section-label">03　实习科研与技能</div>
+<h2 class="section-title">更多关于我</h2>
+<div class="info-grid"><div class="info-card intern-info" id="internship"><h3>北京邮电大学｜网络与交换技术国家重点实验室</h3><p><strong>科研实习生（机器学习方向）</strong></p><p>2026 年 6 月至 9 月</p><p><strong>数据与聚类</strong><br>基于 3,504 只 A 股股票约 1,600 个交易日的历史数据，完成时间序列预处理，使用 Graphical Lasso 和两阶段 AP 聚类划分 185 个群组。</p><p><strong>模型构建</strong><br>独立构建融合 LSTM、多头自注意力与 CNN 的双分支预测模型，提取长短期特征。</p><p><strong>实验与论文</strong><br>对比 4 种模型，使用 MAE、MSE、RMSE 评估预测效果，并开展历史模拟回测；以第一作者独立完成英文论文（未发表）。</p><p><strong>研究说明</strong><br>论文题目：LSTM_SA_CNN: Accurate Real-world Stock Price Prediction with Clustering and Deep Learning。历史模拟回测并非实盘；聚类时间范围与测试期存在重叠，后续需用严格时间切分复核泛化效果。</p></div><div class="info-card intern-info"><h3>浪潮集团</h3><p><strong>数据科学实习生</strong></p><p>2024 年 6 月至 9 月</p><p><strong>数据整理与分析支持</strong><br>使用 SQL、Python 参与温湿度等业务数据提取、清洗与整理，协助分析其与能源利用效率（PUE）的关系。</p><p><strong>报表支持</strong><br>参与自动化报表制作，减少重复人工整理，提升报表更新效率。</p></div><div class="info-card"><h3>专业技能</h3><p><strong>产品与运营</strong><br>用户调研、需求分析、PRD、Figma、漏斗分析、A/B 测试、活动策划与执行</p><p><strong>数据分析</strong><br>SQL（MySQL）、Python、R、Excel、Pandas、NumPy、sklearn、Tableau、因果与增量建模</p><p><strong>AI 与语言</strong><br>Dify、LLM、RAG、Prompt 设计；英语听说读写流利，托福 108</p></div></div>
+</div>
+</section>
+
+<section id="contact"><button type="button" class="hello-z" aria-label="和小女孩打个招呼" title="点我打个招呼">
+<svg viewBox="0 0 146 124" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="68" cy="66" r="54" fill="#cce8dc"/>
+<path d="M19 34Q26 34 26 26Q26 34 33 34Q26 34 26 42Q26 34 19 34M115 20Q120 20 120 13Q120 20 126 20Q120 20 120 27Q120 20 115 20" fill="#edac46"/>
+<path d="M35 66Q17 43 40 24Q55 8 78 16Q108 17 107 56Q111 66 105 77Q112 98 90 101L36 98Q19 92 35 66" fill="#442e2a"/>
+<circle cx="48" cy="19" r="15" fill="#442e2a"/>
+<path d="M36 20Q41 10 52 10" stroke="#755046" stroke-width="3"/>
+<path d="M35 26Q41 18 53 19" stroke="#db7955" stroke-width="5"/>
+<path d="M37 114Q33 89 60 83H78Q103 87 102 111Q72 128 37 114" fill="#277762"/>
+<path d="M48 88L56 103L68 94L80 103L88 88" fill="#fff8df"/>
+<path d="M61 81V89Q68 98 75 89V81" fill="#f1af87"/>
+<g class="waving">
+<path d="M94 102Q109 110 117 83" stroke="#277762" stroke-width="17"/>
+<path d="M112 80C109 76 103 72 105 69Q107 66 112 71L112 59Q113 55 116 58L117 67L120 55Q123 52 124 57L122 67L127 59Q131 57 130 62L126 70L132 66Q136 66 134 70L128 79Q124 84 120 84Z" fill="#ffcca6" stroke="#c8815d" stroke-width="1.25"/>
+<path d="M110 79L123 85" stroke="#ffedc8" stroke-width="6"/>
+<path d="M112 51L109 45M126 48L129 42M136 55L141 51" stroke="#ec9751" stroke-width="3"/>
+</g>
+<g class="nod">
+<circle cx="35" cy="63" r="7" fill="#fbb98c"/><circle cx="101" cy="63" r="7" fill="#fbb98c"/>
+<path d="M36 51Q45 49 51 32Q61 48 85 49L76 38Q87 49 99 50V63Q98 87 68 87Q35 87 36 60Z" fill="#ffd5b3"/>
+<path d="M39 42Q42 34 47 31M62 24Q70 23 76 27" stroke="#785348" stroke-width="3"/>
+<g fill="#f38e83" opacity=".7"><ellipse cx="46" cy="69" rx="7" ry="4"/><ellipse cx="89" cy="69" rx="7" ry="4"/></g>
+<path d="M50 62Q54 55 58 62M78 62Q82 55 86 62" stroke="#432d2c" stroke-width="3.3"/>
+<path d="M62 69Q68 71 74 69Q69 82 62 69" fill="#a94b45" stroke="#a94b45" stroke-width="1.6"/>
+<path d="M90 35L97 41M94 32L101 38" stroke="#fbd471" stroke-width="3"/>
+</g>
+<path d="M23 94Q13 88 18 84Q21 82 24 86Q28 81 31 85Q34 89 23 94" fill="#e98370"/>
+</svg></button><h2>怎么联系我</h2><p style="font-weight:400;line-height:1.8">一周以内到岗 · 每周可实习 5 天</p><a href="mailto:renzihan2023@163.com">renzihan2023@163.com</a><a href="tel:+8613242037406">13242037406</a></section><footer>© 2026 任子涵 · 个人作品集</footer>
+<script>document.querySelector('.hello-z').addEventListener('click',function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ this.querySelectorAll('g').forEach(g=>g.getAnimations().forEach(a=>{a.currentTime=0;a.play()}));
+});</script><script>(()=>{const s=document.querySelectorAll('.scenes button');function set(v){document.documentElement.dataset.scene=v;s.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}for(const b of s)b.onclick=()=>{set(b.dataset.v);try{localStorage.setItem('zihan-scene',b.dataset.v)}catch{}};set(readScene());for(const k of ['storage','pageshow'])window.addEventListener(k,()=>set(readScene()))})()</script></body>
+</html>
